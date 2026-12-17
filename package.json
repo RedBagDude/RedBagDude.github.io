@@ -1,0 +1,14 @@
+{
+  "name": "redbagdude-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal portfolio (static site, GitHub Pages). Tailwind is compiled to a static stylesheet; no runtime CDN.",
+  "scripts": {
+    "css:build": "tailwindcss -c tailwind.config.js -i assets/css/tailwind.input.css -o assets/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  }
+}

@@ -252,15 +252,66 @@
     runAStar();
   }
 
-  // Contact Form Feedback
+  // Contact form -> FormSubmit (AJAX endpoint). A static site cannot send mail by itself,
+  // so the form POSTs the fields to formsubmit.co, which forwards them as an email.
   const contactForm = document.getElementById('contact-form');
   const contactStatus = document.getElementById('contact-status');
   if (contactForm && contactStatus) {
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn ? submitBtn.querySelector('span[data-design-text-token]') : null;
+    const originalLabel = submitLabel ? submitLabel.textContent : '';
+
+    function showStatus(state, html) {
+      contactStatus.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'bg-error/15', 'text-error');
+      if (state === 'ok') {
+        contactStatus.classList.add('bg-secondary-container', 'text-on-secondary-container');
+      } else {
+        contactStatus.classList.add('bg-error/15', 'text-error');
+      }
+      contactStatus.innerHTML = html;
+      contactStatus.removeAttribute('hidden');
+    }
+
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      contactStatus.textContent = 'Message queued. Jonathan will reply within 24 hours.';
-      contactStatus.removeAttribute('hidden');
-      contactForm.reset();
+      if (!submitBtn || submitBtn.disabled) return;
+      submitBtn.disabled = true;
+      if (submitLabel) submitLabel.textContent = 'Sending...';
+      contactStatus.setAttribute('hidden', '');
+
+      const payload = {};
+      new FormData(contactForm).forEach(function (value, key) {
+        payload[key] = value;
+      });
+
+      const restore = function () {
+        submitBtn.disabled = false;
+        if (submitLabel) submitLabel.textContent = originalLabel;
+      };
+
+      fetch(contactForm.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      })
+        .then(function (res) {
+          return res.json().catch(function () { return {}; }).then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (r) {
+          if (r.ok && String(r.data.success) === 'true') {
+            contactForm.reset();
+            showStatus('ok', 'Message sent. I will reply within 24 hours.');
+          } else {
+            const detail = r.data && r.data.message ? String(r.data.message) : 'the mail service rejected the request';
+            showStatus('error', 'Could not send: ' + detail + '. You can also write to <a class="underline" href="mailto:jonathanml060506@gmail.com">jonathanml060506@gmail.com</a>.');
+          }
+        })
+        .catch(function () {
+          showStatus('error', 'Network error: the message was not sent. Please write to <a class="underline" href="mailto:jonathanml060506@gmail.com">jonathanml060506@gmail.com</a>.');
+        })
+        .then(restore);
     });
   }
 })();

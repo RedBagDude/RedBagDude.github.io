@@ -1,14 +1,14 @@
 <!DOCTYPE html><html lang="en" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=1">
   <title>Jonathan Martínez — Full-Stack Creative Developer</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/js/tailwind-config.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="stylesheet" href="assets/css/tailwind.css?v=1">
+  <link rel="stylesheet" href="assets/css/styles.css?v=1">
 </head>
 <body class="bg-surface text-on-surface font-body min-h-screen antialiased selection:bg-primary/25 selection:text-on-surface">
 
@@ -249,7 +249,7 @@
         <!-- Project 1: Featured Case Study -->
         <a href="https://osorio-research.com" target="_blank" rel="noopener noreferrer" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface">
           <div class="lg:col-span-7 rounded overflow-hidden border border-outline-variant bg-surface-container-low aspect-video">
-            <img src="assets/img/proyecto-osorio-lab.png" alt="Osorio Lab - University of Bayreuth website preview" class="w-full h-full object-cover">
+            <img src="assets/img/proyecto-osorio-lab.png?v=1" alt="Osorio Lab - University of Bayreuth website preview" class="w-full h-full object-cover">
           </div>
           <div class="lg:col-span-5 flex flex-col gap-gutter-md">
             <div class="flex items-center justify-between gap-gutter-sm">
@@ -271,7 +271,7 @@
           <article data-component-id="card-static" data-component-type="card" data-component-variant="static" class="group bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface">
             <div class="flex flex-col gap-gutter-md">
               <div class="rounded overflow-hidden border border-outline-variant bg-surface-container-low aspect-video p-2">
-                <img src="assets/img/proyecto-minem-observatory.png" alt="MINEM Technology Observatory preview" class="w-full h-full object-contain rounded-sm">
+                <img src="assets/img/proyecto-minem-observatory.png?v=1" alt="MINEM Technology Observatory preview" class="w-full h-full object-contain rounded-sm">
               </div>
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-secondary font-bold">Featured Case Study</span>
@@ -292,7 +292,7 @@
           <article data-component-id="card-static" data-component-type="card" data-component-variant="static" class="group bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md h-full transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:border-on-surface">
             <div class="flex flex-col gap-gutter-md">
               <div class="rounded overflow-hidden border border-outline-variant bg-surface-container-low aspect-video p-2">
-                <img src="assets/img/proyecto-devaudit.png" alt="DevAudit automated website audit preview" class="w-full h-full object-contain rounded-sm">
+                <img src="assets/img/proyecto-devaudit.png?v=1" alt="DevAudit automated website audit preview" class="w-full h-full object-contain rounded-sm">
               </div>
               <div class="flex items-center justify-between gap-gutter-sm">
                 <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase text-secondary font-bold">Featured Case Study</span>
@@ -341,10 +341,15 @@
         </div>
 
         <div class="lg:col-span-7">
-          <form id="contact-form" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <form id="contact-form" action="https://formsubmit.co/ajax/jonathanml060506@gmail.com" method="POST" class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <input type="hidden" name="_subject" value="New message from redbagdude.github.io">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <!-- honeypot anti-spam: si un bot lo rellena, FormSubmit descarta el envio -->
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden">
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Full Name</span>
-              <input type="text" name="nombre" maxlength="100" placeholder="e.g. Carlos Mendoza" required autocomplete="name" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors duration-state-change">
+              <input type="text" name="name" maxlength="100" placeholder="e.g. Carlos Mendoza" required autocomplete="name" class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors duration-state-change">
             </label>
 
             <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
@@ -354,7 +359,7 @@
 
             <label class="flex flex-col gap-gutter-xs">
               <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Message or Project</span>
-              <textarea name="mensaje" rows="4" maxlength="2000" placeholder="Tell me about the project scope, timeline and goals..." required class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors duration-state-change resize-none"></textarea>
+              <textarea name="message" rows="4" maxlength="2000" placeholder="Tell me about the project scope, timeline and goals..." required class="w-full rounded bg-surface-container-low border border-outline-variant px-gutter-md py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-secondary focus:ring-1 focus:ring-secondary outline-none transition-colors duration-state-change resize-none"></textarea>
             </label>
 
             <p id="contact-status" hidden data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-md py-3 rounded bg-secondary-container text-on-secondary-container"></p>
@@ -376,7 +381,7 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=1"></script>
 
 
 </body></html>
