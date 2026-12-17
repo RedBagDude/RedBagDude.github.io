@@ -252,19 +252,29 @@
     runAStar();
   }
 
-  // Contact form -> FormSubmit (AJAX endpoint). A static site cannot send mail by itself,
-  // so the form POSTs the fields to formsubmit.co, which forwards them as an email.
+  // Contact form -> external form service (static hosting cannot send mail itself).
+  // The endpoint comes from the form's action; the fields are POSTed as JSON.
+  // Works with FormSubmit (/ajax/<email>) and Web3Forms (api.web3forms.com/submit + access_key):
+  // both answer {"success": true|"true", "message": "..."}.
   const contactForm = document.getElementById('contact-form');
   const contactStatus = document.getElementById('contact-status');
   if (contactForm && contactStatus) {
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const submitLabel = submitBtn ? submitBtn.querySelector('span[data-design-text-token]') : null;
     const originalLabel = submitLabel ? submitLabel.textContent : '';
+    const TIMEOUT_MS = 25000;
+    const mailFallback = '<a class="underline" href="mailto:jonathanml060506@gmail.com">jonathanml060506@gmail.com</a>';
 
     function showStatus(state, html) {
-      contactStatus.classList.remove('bg-secondary-container', 'text-on-secondary-container', 'bg-error/15', 'text-error');
+      contactStatus.classList.remove(
+        'bg-secondary-container', 'text-on-secondary-container',
+        'bg-error/15', 'text-error',
+        'bg-surface-container-high', 'text-on-surface'
+      );
       if (state === 'ok') {
         contactStatus.classList.add('bg-secondary-container', 'text-on-secondary-container');
+      } else if (state === 'pending') {
+        contactStatus.classList.add('bg-surface-container-high', 'text-on-surface');
       } else {
         contactStatus.classList.add('bg-error/15', 'text-error');
       }
@@ -277,14 +287,17 @@
       if (!submitBtn || submitBtn.disabled) return;
       submitBtn.disabled = true;
       if (submitLabel) submitLabel.textContent = 'Sending...';
-      contactStatus.setAttribute('hidden', '');
+      showStatus('pending', 'Sending your message...');
 
       const payload = {};
       new FormData(contactForm).forEach(function (value, key) {
         payload[key] = value;
       });
 
+      const controller = new AbortController();
+      const timer = setTimeout(function () { controller.abort(); }, TIMEOUT_MS);
       const restore = function () {
+        clearTimeout(timer);
         submitBtn.disabled = false;
         if (submitLabel) submitLabel.textContent = originalLabel;
       };
@@ -292,7 +305,8 @@
       fetch(contactForm.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+        signal: controller.signal
       })
         .then(function (res) {
           return res.json().catch(function () { return {}; }).then(function (data) {
@@ -305,11 +319,15 @@
             showStatus('ok', 'Message sent. I will reply within 24 hours.');
           } else {
             const detail = r.data && r.data.message ? String(r.data.message) : 'the mail service rejected the request';
-            showStatus('error', 'Could not send: ' + detail + '. You can also write to <a class="underline" href="mailto:jonathanml060506@gmail.com">jonathanml060506@gmail.com</a>.');
+            showStatus('error', 'Could not send: ' + detail + ' You can also write to ' + mailFallback + '.');
           }
         })
-        .catch(function () {
-          showStatus('error', 'Network error: the message was not sent. Please write to <a class="underline" href="mailto:jonathanml060506@gmail.com">jonathanml060506@gmail.com</a>.');
+        .catch(function (err) {
+          if (err && err.name === 'AbortError') {
+            showStatus('error', 'The mail service did not answer in ' + (TIMEOUT_MS / 1000) + 's, so delivery is unconfirmed. Please try again, or write to ' + mailFallback + '.');
+          } else {
+            showStatus('error', 'Network error: the message was not sent. Please write to ' + mailFallback + '.');
+          }
         })
         .then(restore);
     });
